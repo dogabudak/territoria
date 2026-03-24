@@ -1,0 +1,99 @@
+.layout {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  padding: 24px;
+  gap: 16px;
+  box-sizing: border-box;
+}
+
+.topBar {
+  display: flex;
+  justify-content: space-between;
+  align-items: end;
+  gap: 12px;
+}
+
+.topBar h1 {
+  margin: 0;
+  font-size: 1.65rem;
+}
+
+.topBar p {
+  margin: 0;
+  color: #9ca3af;
+}
+
+.content {
+  display: flex;
+  flex: 1;
+  gap: 16px;
+  min-height: 0;
+}
+
+.mapCard {
+  flex: 1;
+  min-width: 0;
+  background: #171b26;
+  border: 1px solid #30364a;
+  border-radius: 12px;
+  padding: 8px;
+  box-sizing: border-box;
+}
+
+.mapCanvasContainer {
+  width: 100%;
+  height: 100%;
+  min-height: 620px;
+  overflow: auto;
+  border-radius: 8px;
+  background: #1f2430;
+}
+
+.mapCanvasContainer canvas {
+  display: block;
+}
+
+.sidePanel {
+  width: 280px;
+  background: #171b26;
+  border: 1px solid #30364a;
+  border-radius: 12px;
+  padding: 16px;
+  box-sizing: border-box;
+}
+
+.sidePanel h2 {
+  margin-top: 0;
+  margin-bottom: 12px;
+}
+
+.sidePanel p {
+  color: #9ca3af;
+}
+
+.sidePanel dl {
+  margin: 0;
+  display: grid;
+  gap: 10px;
+}
+
+.sidePanel dt {
+  color: #9ca3af;
+  font-size: 0.85rem;
+}
+
+.sidePanel dd {
+  margin: 2px 0 0;
+  font-weight: 600;
+}
+
+@media (max-width: 1000px) {
+  .content {
+    flex-direction: column;
+  }
+
+  .sidePanel {
+    width: 100%;
+  }
+}
