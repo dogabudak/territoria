@@ -1,6 +1,6 @@
 import { processAction } from '../src/engine/gameEngine';
 import { generateInitialGameState, calculateDraftTroops } from '../src/engine/mapUtils';
-import { GameState, Player, Territory } from '../src/types';
+import { GameState, Player, Territory } from '@territoria/shared';
 
 describe('Game Engine', () => {
   const players: Player[] = [

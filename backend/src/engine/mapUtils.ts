@@ -1,40 +1,14 @@
-import { GameState, Player, Territory } from '../types';
+import { GameState, MAP_TERRITORIES, Player, Territory } from '@territoria/shared';
 
-export const INITIAL_TERRITORY_COUNT = 100;
 export const INITIAL_TROOPS_PER_PLAYER = 40; // Total troops available at start (depends on rules, simplifed here)
-
-export const ADJACENCY_MAP: Record<string, string[]> = generateAdjacencyMap();
-
-// For a simple mock, a grid or linear map.
-// Let's assume a 10x10 grid for adjacency.
-function generateAdjacencyMap(): Record<string, string[]> {
-  const map: Record<string, string[]> = {};
-  for (let i = 0; i < INITIAL_TERRITORY_COUNT; i++) {
-    const id = `t${i}`;
-    map[id] = [];
-    // Up
-    if (i >= 10) map[id].push(`t${i - 10}`);
-    // Down
-    if (i < 90) map[id].push(`t${i + 10}`);
-    // Left
-    if (i % 10 !== 0) map[id].push(`t${i - 1}`);
-    // Right
-    if ((i + 1) % 10 !== 0) map[id].push(`t${i + 1}`);
-  }
-  return map;
-}
-
-export function areAdjacent(id1: string, id2: string): boolean {
-  return ADJACENCY_MAP[id1]?.includes(id2) ?? false;
-}
 
 export function generateInitialGameState(players: Player[]): GameState {
   const territories: Record<string, Territory> = {};
   
-  // Create territories
-  for (let i = 0; i < INITIAL_TERRITORY_COUNT; i++) {
-    territories[`t${i}`] = {
-      id: `t${i}`,
+  // Create territories from the shared map definition
+  for (const { id } of MAP_TERRITORIES) {
+    territories[id] = {
+      id,
       ownerId: null,
       troops: 1 // Start with 1 troop
     };

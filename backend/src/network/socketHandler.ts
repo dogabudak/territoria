@@ -1,5 +1,5 @@
 import { Server, Socket } from 'socket.io';
-import { GameState, Player, Action } from '../types';
+import { ClientToServerEvents, GameState, Player, ServerToClientEvents } from '@territoria/shared';
 import { generateInitialGameState } from '../engine/mapUtils';
 import { processAction } from '../engine/gameEngine';
 
@@ -7,12 +7,15 @@ import { processAction } from '../engine/gameEngine';
 const lobbies: Record<string, Player[]> = {};
 const activeGames: Record<string, GameState> = {};
 
-export function setupSocketHandlers(io: Server) {
-  io.on('connection', (socket: Socket) => {
+type GameServer = Server<ClientToServerEvents, ServerToClientEvents>;
+type GameSocket = Socket<ClientToServerEvents, ServerToClientEvents>;
+
+export function setupSocketHandlers(io: GameServer) {
+  io.on('connection', (socket: GameSocket) => {
     console.log(`Player connected: ${socket.id}`);
 
     // Allow players to join a lobby
-    socket.on('join_lobby', ({ lobbyId, playerName }: { lobbyId: string, playerName: string }) => {
+    socket.on('join_lobby', ({ lobbyId, playerName }) => {
       socket.join(lobbyId);
       
       if (!lobbies[lobbyId]) {
@@ -33,7 +36,7 @@ export function setupSocketHandlers(io: Server) {
     });
 
     // Start a game from a lobby
-    socket.on('start_game', ({ lobbyId }: { lobbyId: string }) => {
+    socket.on('start_game', ({ lobbyId }) => {
       const players = lobbies[lobbyId];
       if (!players || players.length < 2) {
         socket.emit('error', 'Not enough players to start (minimum 2)');
@@ -48,7 +51,7 @@ export function setupSocketHandlers(io: Server) {
     });
 
     // Handle incoming actions from clients
-    socket.on('action', ({ lobbyId, action }: { lobbyId: string, action: Action }) => {
+    socket.on('action', ({ lobbyId, action }) => {
       const state = activeGames[lobbyId];
       if (!state) {
         socket.emit('error', 'Game not found');

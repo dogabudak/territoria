@@ -1,0 +1,19 @@
+{
+  // Builds a CommonJS copy into dist/ for the Node backend.
+  // Bundlers (Vite) consume src/ directly via the "import" export condition,
+  // so this source must also compile under the frontend's stricter settings
+  // (verbatimModuleSyntax, erasableSyntaxOnly: use `import type`, no enums).
+  "compilerOptions": {
+    "target": "es2020",
+    "module": "commonjs",
+    "rootDir": "src",
+    "outDir": "dist",
+    "declaration": true,
+    "strict": true,
+    "esModuleInterop": true,
+    "forceConsistentCasingInFileNames": true,
+    "skipLibCheck": true,
+    "types": []
+  },
+  "include": ["src"]
+}

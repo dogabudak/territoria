@@ -2,15 +2,23 @@
   "name": "backend",
   "version": "1.0.0",
   "description": "This directory contains the server-side code for Territoria, a 2D online multiplayer turn-based board game.",
-  "main": "index.js",
+  "main": "dist/index.js",
   "scripts": {
+    "dev": "node --watch -r ts-node/register src/index.ts",
+    "predev": "npm run build -w @territoria/shared",
+    "build": "tsc -p tsconfig.build.json",
+    "prebuild": "npm run build -w @territoria/shared",
+    "start": "node dist/index.js",
     "test": "jest",
-    "start": "ts-node src/index.ts"
+    "pretest": "npm run build -w @territoria/shared",
+    "typecheck": "tsc --noEmit",
+    "pretypecheck": "npm run build -w @territoria/shared"
   },
   "keywords": [],
   "author": "",
   "license": "ISC",
   "dependencies": {
+    "@territoria/shared": "*",
     "express": "^5.2.1",
     "socket.io": "^4.8.3"
   },

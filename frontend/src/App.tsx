@@ -1,14 +1,13 @@
 import { useEffect, useRef, useState } from 'react'
 import { Application, Graphics } from 'pixi.js'
-import type { ColorSource, FederatedPointerEvent } from 'pixi.js'
+import type { ColorSource } from 'pixi.js'
+import type { Territory as GameTerritory } from '@territoria/shared'
 import './App.css'
 
-type Territory = {
-  id: string
+// Mock territory until the board renders server state (MVP_PLAN.md M3)
+type Territory = GameTerritory & {
   q: number
   r: number
-  ownerId: string
-  troops: number
 }
 
 const GRID_COLS = 10
@@ -101,13 +100,13 @@ function App() {
 
         shape
           .setStrokeStyle({ width: 2, color: 0x222733, alpha: 1 })
-          .beginFill(PLAYER_COLORS[territory.ownerId] ?? PLAYER_COLORS.neutral, 0.92)
+          .beginFill(PLAYER_COLORS[territory.ownerId ?? 'neutral'] ?? PLAYER_COLORS.neutral, 0.92)
         drawHex(shape, x + offsetX, y + offsetY, HEX_RADIUS)
         shape.endFill()
 
         shape.eventMode = 'static'
         shape.cursor = 'pointer'
-        shape.on('pointertap', (_event: FederatedPointerEvent) => {
+        shape.on('pointertap', () => {
           setSelectedTerritory(territory)
         })
 
@@ -160,7 +159,7 @@ function App() {
               </div>
               <div>
                 <dt>Owner</dt>
-                <dd>{selectedTerritory.ownerId}</dd>
+                <dd>{selectedTerritory.ownerId ?? 'none'}</dd>
               </div>
               <div>
                 <dt>Troops</dt>

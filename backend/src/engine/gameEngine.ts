@@ -1,5 +1,5 @@
-import { Action, GameState, Territory } from '../types';
-import { areAdjacent, calculateDraftTroops } from './mapUtils';
+import { Action, GameState, Player, Territory, areAdjacent } from '@territoria/shared';
+import { calculateDraftTroops } from './mapUtils';
 
 export function processAction(state: GameState, action: Action): GameState {
   if (state.winnerId) return state; // Game over
@@ -163,7 +163,7 @@ function handleEndPhase(state: GameState, action: Extract<Action, { type: 'END_P
   return state;
 }
 
-function checkWinCondition(territories: Record<string, Territory>, players: import('../types').Player[]): string | null {
+function checkWinCondition(territories: Record<string, Territory>, players: Player[]): string | null {
   const allTerritories = Object.values(territories);
   if (allTerritories.length === 0) return null;
   const firstOwnerId = allTerritories[0].ownerId;
